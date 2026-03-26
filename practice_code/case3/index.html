@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Слайдер изображений</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .slider {
+      width: min(90vw, 520px);
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+    }
+
+    .slider img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .counter {
+      margin-top: 14px;
+      color: #374151;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="slider">
+    <img id="slide" src="https://picsum.photos/id/1015/800/500" alt="Слайд" />
+    <div class="controls">
+      <button id="prev">Назад</button>
+      <button id="next">Вперед</button>
+    </div>
+    <div class="counter" id="counter"></div>
+  </div>
+
+  <script>
+    const images = [
+      'https://picsum.photos/id/1015/800/500',
+      'https://picsum.photos/id/1025/800/500',
+      'https://picsum.photos/id/1035/800/500',
+      'https://picsum.photos/id/1043/800/500',
+      'https://picsum.photos/id/1069/800/500'
+    ];
+
+    let currentIndex = 0;
+
+    const slide = document.getElementById('slide');
+    const counter = document.getElementById('counter');
+    const nextButton = document.getElementById('next');
+    const prevButton = document.getElementById('prev');
+
+    function updateSlider() {
+      slide.src = images[currentIndex];
+      counter.textContent = `Изображение ${currentIndex + 1} из ${images.length}`;
+    }
+
+    nextButton.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      updateSlider();
+    });
+
+    prevButton.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      updateSlider();
+    });
+
+    updateSlider();
+  </script>
+</body>
+</html>
